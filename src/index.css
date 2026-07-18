@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --color-sand: #E8DCC8;
+  --color-saffron: #C1611D;
+  --color-terracotta: #8C3B2E;
+  --color-bronze: #6E5B45;
+  --color-aubergine: #2E1F26;
+  --color-stone: #D8CFC0;
+  --color-ink: #241B15;
+  --color-cream: #F4EEE3;
+  --color-line: #C9BBA5;
+  --color-success: #4C6E4A;
+  --color-danger: #A23B2E;
+}
+
+/* ── SVG Assembly animations ─────────────────── */
+@keyframes thread-draw {
+  from { stroke-dashoffset: var(--thread-len, 943); }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes bead-appear {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pendant-drop {
+  0%   { opacity: 0; transform: translateY(-24px) scale(0.6); }
+  65%  { opacity: 1; transform: translateY(4px)  scale(1.06); }
+  100% { opacity: 1; transform: translateY(0)    scale(1); }
+}
+@keyframes glow-ring {
+  0%   { filter: drop-shadow(0 0 0px rgba(193,97,29,0)); }
+  45%  { filter: drop-shadow(0 0 14px rgba(193,97,29,0.55)); }
+  100% { filter: drop-shadow(0 0 0px rgba(193,97,29,0)); }
+}
+@keyframes price-tick {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Global resets ───────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background-color: #E8DCC8;
+  color: #241B15;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar hiding */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+/* ── Typography helpers ──────────────────────── */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+
+/* ── Thread draw utility ─────────────────────── */
+.animate-thread { animation: thread-draw 1.3s ease-in-out forwards; }
+.animate-bead   { animation: bead-appear 0.35s ease-out both; }
+.animate-pendant { animation: pendant-drop 0.65s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.animate-glow   { animation: glow-ring 1s ease-in-out forwards; }
